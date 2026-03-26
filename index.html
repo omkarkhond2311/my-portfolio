@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Omkar Khond Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/4b8b0f6b2f.js" crossorigin="anonymous"></script>
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f5f5f5;
+  scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav {
+  background:#333;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  position:fixed;
+  width:100%;
+  z-index:1000;
+}
+
+nav a {
+  color:white;
+  margin:0 10px;
+  text-decoration:none;
+  position:relative;
+}
+
+nav a::after {
+  content:'';
+  position:absolute;
+  width:0;
+  height:2px;
+  background:#ffcc00;
+  left:0;
+  bottom:-5px;
+  transition:0.3s;
+}
+
+nav a:hover::after {
+  width:100%;
+}
+
+/* HERO */
+.hero {
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:150px 20px;
+  animation: fadeIn 1.5s ease;
+}
+
+.hero img {
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit: cover;
+  transition:0.3s;
+}
+
+.hero img:hover {
+  transform:scale(1.1);
+}
+
+.hero h1 {
+  font-size:42px;
+  font-weight:700;
+}
+
+.hero h3 {
+  font-size:22px;
+  font-weight:500;
+  color:#e5e5e5;
+}
+
+/* BUTTON */
+.btn {
+  background:#ffcc00;
+  padding:10px 20px;
+  border:none;
+  margin-top:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover {
+  background:#e6b800;
+  transform:scale(1.05);
+}
+
+section {
+  padding:60px 20px;
+  max-width:1000px;
+  margin:auto;
+  animation: fadeUp 1s ease;
+}
+
+/* CARDS */
+.skills, .projects, .certificates {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.box {
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  flex:1;
+  min-width:200px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.box:hover {
+  transform:translateY(-10px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* PROJECT */
+.project-card {
+  overflow:hidden;
+  padding:0;
+  cursor:pointer;
+}
+
+.project-img {
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  transition:0.3s;
+}
+
+.project-card:hover .project-img {
+  transform:scale(1.1);
+}
+
+.project-content {
+  padding:15px;
+}
+
+/* CONTACT ICONS */
+.contact p i {
+  margin-right:8px;
+  color:#ffcc00;
+}
+
+/* POPUP */
+.popup {
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-content {
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  width:300px;
+  text-align:center;
+  animation:fadeUp 0.5s ease;
+}
+
+.close {
+  float:right;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* FOOTER */
+.footer {
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+@keyframes fadeUp {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+  <div>Omkar</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <img src="profile.jpg.jpeg">
+  <h1>Omkar Sanjay Khond</h1>
+  <h3>AIML Student | AI Enthusiast</h3>
+  <button class="btn" onclick="window.open('omkar resume.pdf')">Download Resume</button>
+</div>
+
+<section id="about">
+<h2>About Me</h2>
+<p>I am an AIML student passionate about AI and solving real-world problems.</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skills">
+<div class="box">Python</div>
+<div class="box">HTML</div>
+<div class="box">CSS</div>
+<div class="box">NumPy</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects">
+
+<div class="box project-card" onclick="openPopup()">
+  <img src="project.jpg.png" class="project-img">
+  <div class="project-content">
+    <h3>Improved Onion Storage</h3>
+    <p>Click to view details</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<section id="certificates">
+<h2>Certificates</h2>
+<div class="certificates">
+  <div class="box">
+    <a href="certificates.html" target="_blank">
+      👉 Click here to view all certificates
+    </a>
+  </div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact</h2>
+
+<p><i class="fas fa-envelope"></i>
+  <a href="mailto:omkarkhond77@gmail.com">omkarkhond77@gmail.com</a>
+</p>
+
+<p><i class="fab fa-github"></i>
+  <a href="https://github.com/omkarkhond2311" target="_blank">
+    github.com/omkarkhond2311
+  </a>
+</p>
+
+<p><i class="fab fa-linkedin"></i>
+  <a href="https://www.linkedin.com/in/omkar-khond-564664371" target="_blank">
+    linkedin.com/in/omkar-khond-564664371
+  </a>
+</p>
+
+</section>
+
+<div class="footer">
+© 2026 Omkar Khond
+</div>
+
+<!-- POPUP -->
+
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup()">&times;</span>
+    <h2>Improved Onion Storage Technology</h2>
+    <p>
+      IoT-based smart storage system using sensors to monitor temperature,
+      humidity and ethylene gas. Helps reduce food wastage and improve
+      farmer income.
+    </p>
+  </div>
+</div>
+
+<script>
+function openPopup() {
+  document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
